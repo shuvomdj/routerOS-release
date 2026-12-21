@@ -23,6 +23,29 @@ with hotspot billing, WireGuard VPN, policy routing and backup internet.
 Running the same command again updates to the latest version. Your RouterOS settings
 (hotspot packages, payment numbers and so on) are kept.
 
+## Install with the .apk package (LuCI)
+
+`routeros-ui.apk` is the same RouterOS as an OpenWrt package. It works on any router with
+OpenWrt 25.12 or newer.
+
+**First time:** OpenWrt only accepts packages it trusts, so the RouterOS key is added once.
+Log in with `ssh root@192.168.1.1` and run:
+
+```
+wget -O /etc/apk/keys/routeros.pem https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/routeros.pem
+wget -O /tmp/routeros-ui.apk https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/routeros-ui.apk
+apk add /tmp/routeros-ui.apk
+```
+
+**Updates:** download `routeros-ui.apk` from this page, then in LuCI go to
+**System → Software → Upload Package…**, choose the file and press **Install**.
+Your RouterOS settings are kept.
+
+**Remove:** LuCI **System → Software → Installed → routeros-ui → Remove**, or `apk del routeros-ui`.
+This removes RouterOS and its settings; LuCI and your internet and Wi-Fi settings stay.
+
+Without the key, LuCI's upload stops with `UNTRUSTED signature` and nothing is installed.
+
 ## Supported routers
 
 RouterOS runs on any router with **official OpenWrt 25.12** and enough memory and storage.
@@ -68,3 +91,6 @@ To use one of these routers, first flash **official OpenWrt 25.12** for that exa
 | `setup.sh` | The installer that runs on the router |
 | `routeros-router.tar.gz` | The RouterOS package |
 | `routeros-router.tar.gz.sha256` | Checksum of the package |
+| `routeros-ui.apk` | RouterOS as an OpenWrt 25.12 package (LuCI upload or `apk add`) |
+| `routeros-ui.apk.sha256` | Checksum of the .apk |
+| `routeros.pem` | Public key that lets OpenWrt trust `routeros-ui.apk` |
