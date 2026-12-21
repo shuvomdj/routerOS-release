@@ -23,6 +23,17 @@ with hotspot billing, WireGuard VPN, policy routing and backup internet.
 Running the same command again updates to the latest version. Your RouterOS settings
 (hotspot packages, payment numbers and so on) are kept.
 
+## Uninstall
+
+Log in with `ssh root@192.168.1.1` and run:
+
+```
+wget -qO- https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/uninstall.sh | sh
+```
+
+This removes RouterOS and its settings, whether it was installed with `setup.sh` or the `.apk`.
+LuCI stays at `http://192.168.1.1/`; your internet, Wi-Fi and password settings are not touched.
+
 ## Install with the .apk package (LuCI)
 
 `routeros-ui.apk` is the same RouterOS as an OpenWrt package. It works on any router with
@@ -89,6 +100,7 @@ To use one of these routers, first flash **official OpenWrt 25.12** for that exa
 | File | Purpose |
 |---|---|
 | `setup.sh` | The installer that runs on the router |
+| `uninstall.sh` | The uninstaller that runs on the router |
 | `routeros-router.tar.gz` | The RouterOS package |
 | `routeros-router.tar.gz.sha256` | Checksum of the package |
 | `routeros-ui.apk` | RouterOS as an OpenWrt 25.12 package (LuCI upload or `apk add`) |
