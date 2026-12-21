@@ -34,28 +34,38 @@ wget -qO- https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/unins
 This removes RouterOS and its settings, whether it was installed with `setup.sh` or the `.apk`.
 LuCI stays at `http://192.168.1.1/`; your internet, Wi-Fi and password settings are not touched.
 
-## Install with the .apk package (LuCI)
+## Install with the .apk package (LuCI, no SSH)
 
 `routeros-ui.apk` is the same RouterOS as an OpenWrt package. It works on any router with
-OpenWrt 25.12 or newer.
+OpenWrt 25.12 or newer. Everything is done in the browser at `http://192.168.1.1/`; the
+router needs internet.
 
-**First time:** OpenWrt only accepts packages it trusts, so the RouterOS key is added once.
-Log in with `ssh root@192.168.1.1` and run:
+**First time (two uploads):**
+
+1. Download [`routeros-key.tar.gz`](https://github.com/shuvomdj/routerOS-release/raw/main/routeros-key.tar.gz)
+   and [`routeros-ui.apk`](https://github.com/shuvomdj/routerOS-release/raw/main/routeros-ui.apk).
+2. In LuCI go to **System → Backup / Flash Firmware → Restore backup → Upload archive…**,
+   choose `routeros-key.tar.gz` and press **Upload**. The list shows a single file,
+   `etc/apk/keys/routeros.pem`. Press **Continue**. This only adds the RouterOS key so
+   OpenWrt trusts the package; your settings are not changed. The router restarts (about 1–2 minutes).
+3. Log in to LuCI again, go to **System → Software → Upload Package…**, choose
+   `routeros-ui.apk` and press **Install**.
+4. Open `http://192.168.1.1/` and press **Ctrl+F5**.
+
+Without step 2, LuCI stops with `UNTRUSTED signature` and nothing is installed.
+
+**Updates:** System → Software → Upload Package… → choose the new `routeros-ui.apk` → **Install**.
+Your RouterOS settings are kept.
+
+**Remove:** LuCI **System → Software → Installed → routeros-ui → Remove**, or the uninstall command above.
+
+**With SSH instead of step 2–3:**
 
 ```
 wget -O /etc/apk/keys/routeros.pem https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/routeros.pem
 wget -O /tmp/routeros-ui.apk https://raw.githubusercontent.com/shuvomdj/routerOS-release/main/routeros-ui.apk
 apk add /tmp/routeros-ui.apk
 ```
-
-**Updates:** download `routeros-ui.apk` from this page, then in LuCI go to
-**System → Software → Upload Package…**, choose the file and press **Install**.
-Your RouterOS settings are kept.
-
-**Remove:** LuCI **System → Software → Installed → routeros-ui → Remove**, or `apk del routeros-ui`.
-This removes RouterOS and its settings; LuCI and your internet and Wi-Fi settings stay.
-
-Without the key, LuCI's upload stops with `UNTRUSTED signature` and nothing is installed.
 
 ## Supported routers
 
@@ -106,3 +116,4 @@ To use one of these routers, first flash **official OpenWrt 25.12** for that exa
 | `routeros-ui.apk` | RouterOS as an OpenWrt 25.12 package (LuCI upload or `apk add`) |
 | `routeros-ui.apk.sha256` | Checksum of the .apk |
 | `routeros.pem` | Public key that lets OpenWrt trust `routeros-ui.apk` |
+| `routeros-key.tar.gz` | The same key, for adding it in LuCI (Restore backup) without SSH |
