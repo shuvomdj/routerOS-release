@@ -23,10 +23,37 @@ with hotspot billing, WireGuard VPN, policy routing and backup internet.
 Running the same command again updates to the latest version. Your RouterOS settings
 (hotspot packages, payment numbers and so on) are kept.
 
-## Requirements
+## Supported routers
 
-- OpenWrt 25.12 (tested on 25.12.6, Buffalo WSR-2533DHP2, mediatek/mt7622)
-- Internet on the router
+RouterOS runs on any router with **official OpenWrt 25.12** and enough memory and storage.
+It is fully tested on the Buffalo WSR-2533DHP2 (mediatek/mt7622). The routers below have an
+official OpenWrt 25.12.6 build; flash sizes are from the OpenWrt source.
+
+| Router | OpenWrt 25.12 target | Flash | RouterOS |
+|---|---|---|---|
+| Buffalo WSR-2533DHP2 | mediatek/mt7622 | 128 MB NAND | ✅ Tested |
+| Imou HX21 | mediatek/filogic | 128 MB NAND | ✅ Very good |
+| Cudy WR3000 V1 | mediatek/filogic | 16 MB | ✅ Very good |
+| Cudy WR3000S V1 | mediatek/filogic | NAND | ✅ Very good |
+| Mercusys MR80X V3 | mediatek/filogic | NAND | ✅ Very good |
+| Cudy M1800 V1 | ramips/mt7621 | 16 MB | ✅ Good |
+| TP-Link Archer AX23 V1 | ramips/mt7621 | 16 MB | ✅ Good |
+| Cudy WR1300 V3 | ramips/mt7621 | 16 MB | ✅ Good |
+| TP-Link Archer C6 V3 | ramips/mt7621 | 16 MB | ✅ Good |
+| TP-Link Archer A6 V3 | ramips/mt7621 | 16 MB | ✅ Good |
+| Xiaomi Mi Router 4A Gigabit Edition V1, V2 | ramips/mt7621 | 16 MB | ✅ Good |
+| Ruijie RG-EW1200G PRO v1.1 | ramips/mt7621 | 16 MB | ✅ Good |
+| TP-Link Archer A7 V5 | ath79/generic | 16 MB | ✅ Good |
+| TP-Link Archer A9 V6 | ath79/generic | 16 MB | ✅ Good |
+| TP-Link Archer C6 V2 (US) / Archer A6 V2 (US/TW) | ath79/generic | 16 MB | ✅ Good |
+| TP-Link Archer C6 V2 (EU/RU/JP) | ath79/generic | 8 MB | ⚠️ Not recommended: too little space for the extra packages |
+| Cudy WR1300 V4 | — | — | ❌ No official OpenWrt 25.12 build |
+
+- **Very good:** newer MediaTek routers with plenty of memory and storage, best for hotspot billing with many users plus WireGuard.
+- **Archer AX23 V1.2 and Archer C6 V3.20:** OpenWrt has no separate build for these revisions. Check OpenWrt's device page for your exact label before flashing.
+- **LED Settings** fills in the Buffalo's LEDs automatically. On other routers, check the LED choices once and press Save.
+
+To use one of these routers, first flash **official OpenWrt 25.12** for that exact model and revision, then install RouterOS. The router needs internet during the install.
 
 ## What it does
 
