@@ -31,7 +31,7 @@ main() {
 	fi
 
 	echo '>> Removing RouterOS files'
-	rm -rf /www/routeros /www/orbit /www-hotspot /usr/sbin/orbitd /usr/sbin/orbit-verify /etc/init.d/orbitd \
+	rm -rf /www/routeros /www/orbit /www-hotspot /usr/sbin/orbitd /usr/sbin/orbit-verify /www/cgi-bin/mfs /etc/init.d/orbitd \
 		/usr/share/rpcd/ucode/orbit /usr/share/rpcd/acl.d/orbit-ui.json /usr/share/ucode/orbit \
 		/etc/config/orbit /etc/orbit /tmp/orbit /etc/uci-defaults/90-orbit-ui /etc/nlbwmon \
 		/usr/libexec/routeros-setup /usr/libexec/redsyntax-setup

@@ -24,7 +24,8 @@ Running the same command again updates to the latest version. Your RouterOS sett
 (hotspot packages, payment numbers and so on) are kept.
 
 **New: automatic payment approval.** Hotspot Billing can check bKash / Nagad / Rocket TrxIDs by itself.
-It needs the separate MFS Verify phone app and payment server, and is off until you turn it on in
+The MFS Verify Android app (1.1 or newer) on the phone that gets the payment SMS reports each payment straight
+to the router, so no payment server or domain is needed. It is off until you turn it on in
 **Hotspot Billing → Settings**. Without it, you approve payments by hand as before.
 
 ## Uninstall
