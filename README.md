@@ -23,6 +23,10 @@ with hotspot billing, WireGuard VPN, policy routing and backup internet.
 Running the same command again updates to the latest version. Your RouterOS settings
 (hotspot packages, payment numbers and so on) are kept.
 
+**New: automatic payment approval.** Hotspot Billing can check bKash / Nagad / Rocket TrxIDs by itself.
+It needs the separate MFS Verify phone app and payment server, and is off until you turn it on in
+**Hotspot Billing → Settings**. Without it, you approve payments by hand as before.
+
 ## Uninstall
 
 Log in with `ssh root@192.168.1.1` and run:
@@ -36,7 +40,8 @@ LuCI stays at `http://192.168.1.1/`; your internet, Wi-Fi and password settings 
 
 ## Install with the .apk package (LuCI, no SSH)
 
-`routeros-ui.apk` is the same RouterOS as an OpenWrt package. It works on any router with
+`routeros-ui.apk` is RouterOS as an OpenWrt package. It does not include automatic payment approval yet;
+use the one-command install above for that. It works on any router with
 OpenWrt 25.12 or newer. Everything is done in the browser at `http://192.168.1.1/`; the
 router needs internet.
 

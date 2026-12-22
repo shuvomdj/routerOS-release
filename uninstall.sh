@@ -22,7 +22,7 @@ main() {
 	echo '>> Stopping the RouterOS background service'
 	/etc/init.d/orbitd stop >/dev/null 2>&1
 	/etc/init.d/orbitd disable >/dev/null 2>&1
-	killall orbitd >/dev/null 2>&1
+	killall orbitd orbit-verify >/dev/null 2>&1
 	nft delete table inet orbit >/dev/null 2>&1
 	# backup internet: drop the preferred route used while on backup, and stop joining the backup Wi-Fi
 	ip -4 route del default metric 1 >/dev/null 2>&1
@@ -31,7 +31,7 @@ main() {
 	fi
 
 	echo '>> Removing RouterOS files'
-	rm -rf /www/routeros /www/orbit /www-hotspot /usr/sbin/orbitd /etc/init.d/orbitd \
+	rm -rf /www/routeros /www/orbit /www-hotspot /usr/sbin/orbitd /usr/sbin/orbit-verify /etc/init.d/orbitd \
 		/usr/share/rpcd/ucode/orbit /usr/share/rpcd/acl.d/orbit-ui.json /usr/share/ucode/orbit \
 		/etc/config/orbit /etc/orbit /tmp/orbit /etc/uci-defaults/90-orbit-ui /etc/nlbwmon \
 		/usr/libexec/routeros-setup /usr/libexec/redsyntax-setup
