@@ -24,9 +24,29 @@ Running the same command again updates to the latest version. Your RouterOS sett
 (hotspot packages, payment numbers and so on) are kept.
 
 **New: automatic payment approval.** Hotspot Billing can check bKash / Nagad / Rocket TrxIDs by itself.
-The MFS Verify Android app (1.1 or newer) on the phone that gets the payment SMS reports each payment straight
+The [MFS Verify Android app](#mfs-verify-android-app) on the phone that gets the payment SMS reports each payment straight
 to the router, so no payment server or domain is needed. It is off until you turn it on in
 **Hotspot Billing → Settings**. Without it, you approve payments by hand as before.
+
+## MFS Verify Android app
+
+**[Download MFS Verify 1.7 (mfs-verify.apk)](https://github.com/shuvomdj/routerOS-release/raw/main/mfs-verify.apk)**, for Android 7 or newer.
+This is a phone app. Do not upload it to the router.
+
+1. Install or update RouterOS on the router first (see above).
+2. On the phone that gets the bKash / Nagad / Rocket payment SMS, open the download link and install the app.
+   Android asks you to allow installing from your browser.
+3. In the app, open the menu > **Permission**. Allow SMS and, if you want, notifications, and turn off battery limits.
+   If **Allow** is greyed out, tap **Open app info**, then the three dots, then **Allow restricted settings**.
+4. Connect the phone to your **main Wi-Fi** (not the hotspot) and open `http://192.168.1.1/` in its browser. In
+   **Hotspot Billing → Settings**, turn on **Approve payments automatically** and press **Save settings**.
+5. On the same page, tap **Set up MFS Verify on this phone**, then **Save** in the app.
+
+Keep **High Security** on in the app's Setting page. **Deep Scan** is for testing only: with it on, anyone who can send
+the phone a message can fake a payment. The **Test** page also gives real internet access, so keep a screen lock on the phone.
+
+The app reads payment messages on the phone and sends only the amount, TrxID, sender number and time, to your own router.
+To update, install the new version over the old one.
 
 ## Uninstall
 
@@ -119,6 +139,8 @@ To use one of these routers, first flash **official OpenWrt 25.12** for that exa
 | `uninstall.sh` | The uninstaller that runs on the router |
 | `routeros-router.tar.gz` | The RouterOS package |
 | `routeros-router.tar.gz.sha256` | Checksum of the package |
+| `mfs-verify.apk` | MFS Verify, the Android phone app for automatic payment approval |
+| `mfs-verify.apk.sha256` | Checksum of the phone app |
 | `routeros-ui.apk` | RouterOS as an OpenWrt 25.12 package (LuCI upload or `apk add`) |
 | `routeros-ui.apk.sha256` | Checksum of the .apk |
 | `routeros.pem` | Public key that lets OpenWrt trust `routeros-ui.apk` |
