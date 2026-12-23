@@ -86,8 +86,8 @@ LuCI stays at `http://192.168.1.1/`; your internet, Wi-Fi and password settings 
 
 ## Install with the .apk package (LuCI, no SSH)
 
-`routeros-ui.apk` is RouterOS as an OpenWrt package. It does not include automatic payment approval yet;
-use the one-command install above for that. It works on any router with
+`routeros-ui.apk` is RouterOS as an OpenWrt package. Version 1.0.20 includes automatic payment approval,
+the same as the one-command install. It works on any router with
 OpenWrt 25.12 or newer. Everything is done in the browser at `http://192.168.1.1/`; the
 router needs internet.
 
