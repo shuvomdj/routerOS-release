@@ -3,6 +3,10 @@
 One-command install and update of **RouterOS**, a web interface for OpenWrt 25.12 routers,
 with hotspot billing, WireGuard VPN, policy routing and backup internet.
 
+![RouterOS dashboard](screenshots/dashboard.png)
+
+[Install](#install-or-update) · [Android app](#mfs-verify-android-app) · [Screenshots](#screenshots) · [Supported routers](#supported-routers) · [Uninstall](#uninstall)
+
 ## Install or update
 
 1. Open a terminal (Windows: Command Prompt or PowerShell).
@@ -48,6 +52,26 @@ the phone a message can fake a payment. The **Test** page also gives real intern
 
 The app reads payment messages on the phone and sends only the amount, TrxID, sender number and time, to your own router.
 To update, install the new version over the old one.
+
+## Screenshots
+
+Taken in demo mode: all names, numbers and TrxIDs are examples.
+
+**Hotspot Billing: automatic approval and approved customers**
+
+<p>
+  <img src="screenshots/hotspot-settings.png" width="49%" alt="Hotspot settings">
+  <img src="screenshots/hotspot-approved.png" width="49%" alt="Approved customers">
+</p>
+
+**Customer page and the MFS Verify app**
+
+<p>
+  <img src="screenshots/portal.png" width="24%" alt="Buy a package">
+  <img src="screenshots/portal-active.png" width="24%" alt="Internet is on">
+  <img src="screenshots/app-history.png" width="24%" alt="App: History">
+  <img src="screenshots/app-setting.png" width="24%" alt="App: Setting">
+</p>
 
 ## Uninstall
 
@@ -146,3 +170,4 @@ To use one of these routers, first flash **official OpenWrt 25.12** for that exa
 | `routeros-ui.apk.sha256` | Checksum of the .apk |
 | `routeros.pem` | Public key that lets OpenWrt trust `routeros-ui.apk` |
 | `routeros-key.tar.gz` | The same key, for adding it in LuCI (Restore backup) without SSH |
+| `screenshots/` | Pictures used on this page |
