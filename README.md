@@ -35,6 +35,7 @@ This is a phone app. Do not upload it to the router.
 
 1. Install or update RouterOS on the router first (see above).
 2. On the phone that gets the bKash / Nagad / Rocket payment SMS, open the download link and install the app.
+   The same download button is in **Hotspot Billing → Settings** on the router.
    Android asks you to allow installing from your browser.
 3. In the app, open the menu > **Permission**. Allow SMS and, if you want, notifications, and turn off battery limits.
    If **Allow** is greyed out, tap **Open app info**, then the three dots, then **Allow restricted settings**.
